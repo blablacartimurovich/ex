@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="card glass">
+        <h2>Личный кабинет</h2>
+        <p><strong>Логин:</strong> {{ user.username }}</p>
+        <p><strong>Количество заявок:</strong> {{ orders|length }}</p>
+
+        {% if user.is_staff or user.is_superuser %}
+            <div class="profile-actions">
+                <a href="/admin/" class="btn btn-secondary">Перейти в Django Admin</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card glass">
+        <h2>Слайдер</h2>
+
+        <div class="slider" id="slider">
+            <button class="slider-arrow left" id="prevSlide">&#10094;</button>
+
+            <div class="slides">
+                <div class="slide active">
+                    <img src="{% static 'img/slide1.jpg' %}" alt="Слайд 1">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'img/slide2.jpg' %}" alt="Слайд 2">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'img/slide3.jpg' %}" alt="Слайд 3">
+                </div>
+                <div class="slide">
+                    <img src="{% static 'img/slide4.jpg' %}" alt="Слайд 4">
+                </div>
+            </div>
+
+            <button class="slider-arrow right" id="nextSlide">&#10095;</button>
+        </div>
+    </div>
+</div>
+
+<div class="card glass">
+    <div class="section-top">
+        <h2>Последние заявки</h2>
+        <a href="{% url 'request_list' %}" class="btn btn-secondary">Все заявки</a>
+    </div>
+
+    {% if orders %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Подробнее</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.title }}</td>
+                        <td>{{ order.category }}</td>
+                        <td>{{ order.event_date }}</td>
+                        <td>{{ order.get_status_display }}</td>
+                        <td><a href="{% url 'request_detail' order.pk %}">Открыть</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>У вас пока нет заявок.</p>
+    {% endif %}
+</div>
+{% endblock %}

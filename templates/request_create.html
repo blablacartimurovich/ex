@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать заявку{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card glass form-card wide">
+        <h2>Оформление заявки</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

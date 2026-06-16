@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="card glass">
+        <h1>Заголовок Информации</h1>
+        <p>
+            Информация о сайте
+        </p>
+
+        <div class="hero-buttons">
+        <nav>
+                <ul class="menu">
+            {% if user.is_authenticated %}
+                        <li><a href="{% url 'request_create' %}" class="btn">Создать заявку</a></li>
+                        <li><a href="{% url 'dashboard' %}" class="btn btn-secondary">Личный кабинет</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Войти</a></li>
+                        <li><a href="{% url 'register' %}">Регистрация</a></li>
+                    {% endif %}
+                </ul>
+        </nav>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Детали заявки{% endblock %}
+
+{% block content %}
+<div class="card glass">
+    <h2>Детали заявки</h2>
+
+    <p><strong>Название:</strong> {{ order.title }}</p>
+    <p><strong>Категория:</strong> {{ order.category }}</p>
+    <p><strong>Описание:</strong> {{ order.description }}</p>
+    <p><strong>Дата:</strong> {{ order.event_date }}</p>
+    <p><strong>Оплата:</strong> {{ order.get_payment_method_display }}</p>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Комментарий администратора:</strong> {{ order.admin_comment|default:"Нет комментария" }}</p>
+</div>
+{% endblock %}
